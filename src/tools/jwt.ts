@@ -50,7 +50,7 @@ export function getTokenPayload(token: string): { [key: string]: any } {
     if (token) {
         try {
             const encodedPayload = decodeURIComponent(
-                atobPolyfill(token.split(".")[1])
+                atobPolyfill(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
                     .split("")
                     .map(function (c: string) {
                         return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);

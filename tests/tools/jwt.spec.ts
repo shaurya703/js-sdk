@@ -12,6 +12,17 @@ describe("jwt", function () {
             assert.deepEqual(payload, { test: 123 });
         });
 
+        test("Should decode base64url encoded payloads containing - and _ characters", function () {
+            // payload: {"name":"é?>","exp":9999999999}
+            const token =
+                "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiw6k_PiIsImV4cCI6OTk5OTk5OTk5OX0.sig";
+
+            const payload = getTokenPayload(token);
+
+            assert.deepEqual(payload, { name: "é?>", exp: 9999999999 });
+            assert.isFalse(isTokenExpired(token));
+        });
+
         test("Should fallback to empty object on invalid JWT string", function () {
             const testCases = ["", "abc", "a.b.c"];
             for (let i in testCases) {
